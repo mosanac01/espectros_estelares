@@ -9,7 +9,7 @@ La luz que emiten las estrellas nos llega alterada por el movimiento del astro r
 
 ### 📐 Física y Matemáticas detrás
 1. **Identificación de la línea espectral**: El hidrógeno absorbe luz a una longitud de onda de reposo conocida en laboratorio:
-   $$\lambda_0 = 6562.8 \mathrm{\AA}$$
+   $$\lambda_0 = 6562.8 \mathring{A}$$
 2. **Efecto Doppler / Desplazamiento al rojo ($z$)**: Mediante la identificación del valor mínimo local ($\lambda_{obs}$) en el espectro dentro de una ventana cercana, se calcula el corrimiento:
    $$z = \frac{\lambda_{obs}}{\lambda_0} - 1$$
 3. **Velocidad Radial**: Multiplicando $z$ por la velocidad de la luz en el vacío ($c \approx 299,792.458 \text{ km/s}$), obtenemos la velocidad de la estrella:
@@ -21,7 +21,7 @@ La luz que emiten las estrellas nos llega alterada por el movimiento del astro r
 
 ## 🛠️ Estructura del Código
 El proyecto consta de dos bloques principales:
-* **`analiza_espectro.m`**: Función modular que lee el *Header* del archivo FITS (extrayendo el nombre real del objetivo vía `TARGNAME`), procesa la tabla binaria, aplica un control de errores robusto para rangos de onda, genera una gráfica doble de alta calidad (espectro completo y zoom de detalle a $\pm 100 \mathrm{\AA}$) y devuelve los parámetros astrofísicos.
+* **`analiza_espectro.m`**: Función modular que lee el *Header* del archivo FITS (extrayendo el nombre real del objetivo vía `TARGNAME`), procesa la tabla binaria, aplica un control de errores robusto para rangos de onda, genera una gráfica doble de alta calidad (espectro completo y zoom de detalle a $\pm 100 \mathring{A}$) y devuelve los parámetros astrofísicos.
 * **`procesar_lote.m`**: Script de automatización que recorre todos los archivos de la carpeta de muestras, ejecuta la función de análisis iterativamente y consolida los resultados en una **Tabla de MATLAB** estructurada y limpia en la consola.
 
 ---
@@ -55,12 +55,12 @@ El script genera automáticamente una ventana gráfica de doble panel por cada e
 * Panel izquierdo: Espectro completo con la marca de detección del Hidrógeno-Alfa.
 * Panel derecho: Zoom de detalle centrado en la línea espectral para validación visual de los datos.
 
-(Tengo que adjuntar una imagen)
+![Ejemplo de análisis del espectro](ejemplo.png)
 
 ## 🗄️ Data Source (Origen de los Datos)
 Los espectros utilizados en este proyecto proceden de observaciones públicas del Telescopio Espacial Hubble (HST), utilizando el instrumento STIS (Space Telescope Imaging Spectrograph). Los archivos crudos y calibrados de tipo 1D fueron descargados y obtenidos a través del portal de datos astronómicos del MAST (Mikulski Archive for Space Telescopes):
 
-🔗 MAST Portal - Space Telescope Science Institute
+🔗 [MAST Portal - Space Telescope Science Institute](https://archive.stsci.edu/)
 
 ## 💡 Agradecimientos y Aprendizaje
 Este proyecto ha sido desarrollado como una práctica personal de aprendizaje. 
