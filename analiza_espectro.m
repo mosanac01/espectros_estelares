@@ -1,4 +1,4 @@
-function [z, speed] = analiza_espectro(archivo_fits)
+function [z, speed, movimiento, nombre_estrella] = analiza_espectro(archivo_fits)
     % analizar_espectro Lee un FITS de HUBBLE, dibuja su espectro, encuentra 
     % la línea de Hidrógeno-Alfa y calcula su velocidad radial.
     %
@@ -44,6 +44,7 @@ function [z, speed] = analiza_espectro(archivo_fits)
         % Asignamos NaN (Not a Number) para que la función no dé error al salir
         z = NaN; 
         speed = NaN;
+        movimiento = NaN;
         return; 
     end
     % --------------------------
@@ -66,7 +67,12 @@ function [z, speed] = analiza_espectro(archivo_fits)
     speed = z * c;
 
 
-    %% 5. Visualización de la gráfica (Doble panel)
+    %% 5. Visualización de la gráfica y Guardado en Disco
+    % Creamos una carpeta para guardar las imágenes si no existe
+    if ~exist('graficas_generadas', 'dir')
+        mkdir('graficas_generadas');
+    end
+
     % Hacemos la ventana más ancha para que quepan dos gráficas bien
     figure('Position', [100, 100, 1000, 400]); 
     
@@ -98,16 +104,22 @@ function [z, speed] = analiza_espectro(archivo_fits)
     grid on;
     hold off;
 
+    % Guardar la figura automáticamente como PNG
+    [~, nombre_limpio, ~] = fileparts(archivo_fits);
+    nombre_imagen = fullfile('graficas_generadas', [nombre_limpio, '_analisis.png']);
+    saveas(gcf, nombre_imagen);
 
-    %% 6. Mostrar resultados por consola
+
+    %% 6. Definir el movimiento y mostrar resultados
+    if speed > 0
+        movimiento = 'Alejandose (Redshift)';
+    else
+        movimiento = 'Acercandose (Blueshift)';
+    end
+
     fprintf('\n--- RESULTADOS PARA: %s ---\n', strtrim(nombre_estrella));
     fprintf('Factor de desplazamiento al rojo (z): %f\n', z);
     fprintf('Velocidad de la estrella: %.2f km/s\n', speed);
-    
-    if speed > 0
-        fprintf('Conclusión: Se está ALEJANDO de la Tierra.\n');
-    else
-        fprintf('Conclusión: Se está ACERCANDO a la Tierra.\n');
-    end
+    fprintf('Conclusión: Se está %s.\n', movimiento);
 
 end
