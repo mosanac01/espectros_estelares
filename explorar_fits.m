@@ -1,5 +1,5 @@
 % 1. Definir la ruta del archivo
-archivo = 'sample_data/o6ih50060_sx1.fits';
+archivo = 'sample_data/oac6011q0_sx1.fits';
 
 % 2. Leer la estructura del archivo FITS
 info = fitsinfo(archivo);
