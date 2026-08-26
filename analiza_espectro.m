@@ -66,14 +66,33 @@ function [z, speed] = analiza_espectro(archivo_fits)
     speed = z * c;
 
 
-    %% 5. Visualización de la gráfica
-    figure;
+    %% 5. Visualización de la gráfica (Doble panel)
+    % Hacemos la ventana más ancha para que quepan dos gráficas bien
+    figure('Position', [100, 100, 1000, 400]); 
+    
+    % --- PANEL IZQUIERDO: Espectro Completo ---
+    subplot(1, 2, 1); % (1 fila, 2 columnas, posición 1)
     plot(lambda, flujo, 'k-', 'LineWidth', 0.8);
     hold on;
     plot(lambdaHa, flujoHa, 'rs', 'MarkerSize', 10, 'LineWidth', 2);
     
-    % strrep evita que los guiones bajos en los nombres se conviertan en subíndices
-    title(['Espectro de la estrella: ', strrep(nombre_estrella, '_', '\_')]);
+    title(['Espectro Completo: ', strrep(nombre_estrella, '_', '\_')]);
+    xlabel('Longitud de onda (Angstroms)');
+    ylabel('Intensidad (Flujo)');
+    grid on;
+    hold off;
+
+    % --- PANEL DERECHO: Zoom en la línea H-Alfa ---
+    subplot(1, 2, 2); % (1 fila, 2 columnas, posición 2)
+    plot(lambda, flujo, 'k-', 'LineWidth', 1.2); % Línea un poco más gruesa
+    hold on;
+    plot(lambdaHa, flujoHa, 'rs', 'MarkerSize', 12, 'LineWidth', 2);
+    
+    % Hacemos el "zoom" limitando el eje X a +/- 30 Angstroms alrededor del valle
+    margen_zoom = 100; 
+    xlim([lambdaHa - margen_zoom, lambdaHa + margen_zoom]);
+    
+    title('Detalle ampliado (Zoom en H-Alfa)');
     xlabel('Longitud de onda (Angstroms)');
     ylabel('Intensidad (Flujo)');
     grid on;
