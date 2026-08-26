@@ -14,6 +14,9 @@ slprj/
 *.dat
 *.fits
 
+# Carpeta de imágenes generadas
+graficas_generadas/
+
 # EXCEPCION !! -> Si queremos subir los datos de muestra
 # La exclamacion (!) le dice a Git que NO ignore esta carpeta
 !sample_data/
