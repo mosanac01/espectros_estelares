@@ -13,7 +13,7 @@ function [z, speed] = analiza_espectro(archivo_fits)
     datos_tabla = fitsread(archivo_fits, 'bintable', 1);
     flujo = datos_tabla{1};
     log_lambda = datos_tabla{2};
-    lambda = 10 .^ log_lambda;    
+    lambda = 10 .^ log_lambda;
 
     %% 2. Encontrar la línea del Hidrógeno-Alfa (Ha)
     lambda_reposo = 6562.8; 
@@ -36,6 +36,7 @@ function [z, speed] = analiza_espectro(archivo_fits)
     hold on;
     plot(lambdaHa, flujoHa, 'rs', 'MarkerSize', 10, LineWidth=2);
     
+    title('Espectro de la estrella');
     xlabel('Longitud de onda (Angstroms)');
     ylabel('Intensidad (Flujo)');
     grid on;
