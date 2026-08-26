@@ -19,6 +19,7 @@ slprj/
 !sample_data/
 !sample_data/*.csv
 !sample_data/*.mat
+!sample_data/*.fits
 
 # Archivos basura del sistema operativo (Windows y Mac)
 Thumbs.db
