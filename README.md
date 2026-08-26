@@ -9,7 +9,7 @@ La luz que emiten las estrellas nos llega alterada por el movimiento del astro r
 
 ### 📐 Física y Matemáticas detrás
 1. **Identificación de la línea espectral**: El hidrógeno absorbe luz a una longitud de onda de reposo conocida en laboratorio:
-   $$\lambda_0 = 6562.8 \text{ \AA}$$
+   $$\lambda_0 = 6562.8 \mathrm{\AA}$$
 2. **Efecto Doppler / Desplazamiento al rojo ($z$)**: Mediante la identificación del valor mínimo local ($\lambda_{obs}$) en el espectro dentro de una ventana cercana, se calcula el corrimiento:
    $$z = \frac{\lambda_{obs}}{\lambda_0} - 1$$
 3. **Velocidad Radial**: Multiplicando $z$ por la velocidad de la luz en el vacío ($c \approx 299,792.458 \text{ km/s}$), obtenemos la velocidad de la estrella:
@@ -21,7 +21,7 @@ La luz que emiten las estrellas nos llega alterada por el movimiento del astro r
 
 ## 🛠️ Estructura del Código
 El proyecto consta de dos bloques principales:
-* **`analiza_espectro.m`**: Función modular que lee el *Header* del archivo FITS (extrayendo el nombre real del objetivo vía `TARGNAME`), procesa la tabla binaria, aplica un control de errores robusto para rangos de onda, genera una gráfica doble de alta calidad (espectro completo y zoom de detalle a $\pm 100 \text{ \AA}$) y devuelve los parámetros astrofísicos.
+* **`analiza_espectro.m`**: Función modular que lee el *Header* del archivo FITS (extrayendo el nombre real del objetivo vía `TARGNAME`), procesa la tabla binaria, aplica un control de errores robusto para rangos de onda, genera una gráfica doble de alta calidad (espectro completo y zoom de detalle a $\pm 100 \mathrm{\AA}$) y devuelve los parámetros astrofísicos.
 * **`procesar_lote.m`**: Script de automatización que recorre todos los archivos de la carpeta de muestras, ejecuta la función de análisis iterativamente y consolida los resultados en una **Tabla de MATLAB** estructurada y limpia en la consola.
 
 ---
